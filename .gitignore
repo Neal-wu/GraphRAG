@@ -1,0 +1,26 @@
+# Large data and result files
+*.jsonl
+*.pth
+*.pkl
+*.bin
+
+# Data directories
+retrieve/data_files/
+reason/scored_triples/
+retrieve/webqsp_*/
+retrieve/cwq_*/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Experiment logs
+wandb/
+reason/results/
+reason/wandb/
+retrieve/wandb/
+
+# Secrets
+.env

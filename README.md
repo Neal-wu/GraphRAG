@@ -1,4 +1,4 @@
-# SubgraphRAG
+# GraphRAG
 
 **GraphRAG** is a two-stage pipeline for multi-hop Knowledge Graph Question Answering (KGQA). It combines a lightweight neural retriever to score relevant triples from a knowledge graph subgraph, followed by an LLM reasoning step to produce the final answer.
 

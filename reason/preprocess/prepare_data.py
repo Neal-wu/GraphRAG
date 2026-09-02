@@ -102,7 +102,7 @@ def sample_random_triplets(data, num_triplets, seed=0):
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 6] Graph-structured triple prompts
+# Graph-structured triple prompts
 #
 # Motivation: Feeding triples as a flat unordered list loses structural
 # information. The LLM must mentally group triples by entity to understand
@@ -189,7 +189,7 @@ def format_grouped_triples_as_text(grouped, max_triples=100):
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 7] Explicit path prompting
+# Explicit path prompting
 #
 # Motivation: Multi-hop reasoning requires the LLM to mentally chain triples.
 # Presenting explicit paths (sequences of connected triples from a topic
@@ -204,8 +204,7 @@ def format_grouped_triples_as_text(grouped, max_triples=100):
 # keep paths relevant. Paths are sorted by length (shortest first) and by
 # minimum triple score (highest first) as a tie-breaker.
 #
-# This is complementary to Suggestion 6: use grouped format for context-rich
-# prompts and path format for chain-of-thought scaffolding.
+# use grouped format for context-rich prompts and path format for chain-of-thought scaffolding.
 # ---------------------------------------------------------------------------
 
 def build_adjacency(scored_triples, score_threshold=0.0):

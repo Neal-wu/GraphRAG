@@ -19,7 +19,7 @@ import multiprocessing
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 3] LLM-cited triple supervision (InfoNCE / trace loss)
+# LLM-cited triple supervision (InfoNCE / trace loss)
 #
 # Motivation: BCE on shortest-path triples is a weak proxy for "what the LLM
 # actually needs." A stronger signal comes from asking an LLM to answer with
@@ -34,13 +34,12 @@ import multiprocessing
 #
 # where P = cited triples, N = non-cited top-K triples, τ = temperature.
 #
-# In practice:
-#   1. Run Phase 0 (standard BCE) to get a trained retriever.
-#   2. Use the retriever to produce top-K subgraphs for each question.
-#   3. Feed each subgraph + question to an LLM; parse cited triple IDs from
+#  1. Run Phase 0 (standard BCE) to get a trained retriever.
+#  2. Use the retriever to produce top-K subgraphs for each question.
+#  3. Feed each subgraph + question to an LLM; parse cited triple IDs from
 #      the chain-of-thought (see reason/preprocess/prepare_data.py helpers).
-#   4. Save cited_triple_masks alongside the dataset.
-#   5. Re-run training (Phase 1) with lambda_trace > 0 to add L_trace.
+#  4. Save cited_triple_masks alongside the dataset.
+#  5. Re-run training (Phase 1) with lambda_trace > 0 to add L_trace.
 # ---------------------------------------------------------------------------
 
 def infonce_loss(pred_logits, cited_triple_mask, temperature=0.1):
@@ -76,7 +75,7 @@ def infonce_loss(pred_logits, cited_triple_mask, temperature=0.1):
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 10] Joint end-to-end training via REINFORCE
+# Joint end-to-end training via REINFORCE
 #
 # Motivation: The retriever is trained to maximize triple recall, but the
 # downstream objective is LLM answer correctness. These objectives are

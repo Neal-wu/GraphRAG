@@ -9,7 +9,7 @@ from src.setup import set_seed, prepare_sample
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 2] Adaptive Top-K selection
+# Adaptive Top-K selection
 #
 # Motivation: A fixed K=100 is arbitrary and sub-optimal.
 #   - Simple 1-hop questions need far fewer triples; padding with 100 injects
@@ -51,7 +51,7 @@ def adaptive_topk(scores, conf_threshold=0.3, min_K=20, max_K=200):
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 4] Iterative (multi-round) retrieval
+# Iterative (multi-round) retrieval
 #
 # Motivation: Single-pass retrieval misses triples that are only discoverable
 # once an intermediate entity is known. For a 3-hop question, the retriever

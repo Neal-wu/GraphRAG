@@ -73,7 +73,7 @@ def llm_inf(llm, prompts, mode, model_name):
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 8] Self-consistency / answer aggregation
+# Self-consistency / answer aggregation
 #
 # Motivation: A single LLM decoding pass can produce the wrong answer due to
 # greedy search getting stuck in a bad prefix. Self-consistency samples N
@@ -167,7 +167,7 @@ def llm_inf_self_consistent(llm, prompts, mode, model_name,
 
 
 # ---------------------------------------------------------------------------
-# [Suggestion 9] Fine-tuned reasoning model
+# Fine-tuned reasoning model
 #
 # Motivation: Large general-purpose LLMs (GPT-4, Llama-70B) are expensive at
 # inference time. A smaller model (7B) fine-tuned specifically on KGQA triples
